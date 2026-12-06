@@ -5,17 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
   <title>API 设置 · gogogo</title>
-  <link rel="stylesheet" href="./styles.css?v=20261110-6">
-  <script src="./settings.js?v=20261110-6" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261129-3">
+  <script src="./settings.js?v=20261129-2" type="module"></script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="./index.html">gogogo</a><nav><a href="./explore.html">输入页</a><a href="./index.html">返回首页</a></nav></header>
+  <header class="site-header">
+    <a class="brand" href="./index.html">gogogo</a>
+    <nav aria-label="主导航">
+      <a href="./index.html">首页</a>
+      <a href="./demo.html">交互 Demo</a>
+      <a href="./explore.html">实时探索</a>
+    </nav>
+  </header>
   <main class="settings-page wrap">
     <h1>API 设置</h1>
-    <p class="settings-lead">选择模型服务的使用方式。小红书检索仍使用本站的共享会话。</p>
+    <p class="settings-lead">配置实时探索使用的模型接口；如果只是想体验四城出行卡与 Agent 筛选逻辑，可直接打开 <a href="./demo.html">免配置交互 Demo ↗</a>。</p>
     <p class="settings-current" id="current-setting-status" role="status">正在读取当前配置…</p>
     <div class="settings-options" role="radiogroup" aria-label="API 使用方式">
-      <label class="settings-option"><input type="radio" name="api-mode" value="invite"><span><strong>使用邀请码</strong><small>使用本站配置好的 DeepSeek API</small></span></label>
+      <label class="settings-option"><input type="radio" name="api-mode" value="invite"><span><strong>使用邀请码</strong><small>使用本站配置好的模型服务</small></span></label>
       <label class="settings-option"><input type="radio" name="api-mode" value="own" checked><span><strong>配置自己的 API</strong><small>填写接口 URL、模型 ID 和 API Key</small></span></label>
     </div>
     <form id="settings-form" class="settings-form">
@@ -26,10 +33,14 @@
         <label for="settings-key"><span class="field-label">API Key</span><input id="settings-key" type="password" autocomplete="off" placeholder="输入你的 API Key"><small>仅保存在当前浏览器会话；请求时发送到本站服务器，不写入评测数据库。</small></label>
       </div>
       <p id="settings-status" role="status" hidden></p>
-      <button type="submit" class="primary">保存并开始</button>
+      <button type="submit" class="primary">保存并进入实时探索</button>
     </form>
   </main>
-  <footer><span class="brand">gogogo</span></footer>
-  <script>if (location.protocol === 'file:') { document.getElementById('current-setting-status').textContent = '本地文件仅供预览。请运行 npm start，再通过 http://127.0.0.1:3001/settings.html 保存配置。'; document.querySelector('#settings-form button[type="submit"]').disabled = true; }</script>
+  <footer>
+    <a class="brand" href="./index.html">gogogo</a>
+    <p>先选一张卡，出门就容易多了。</p>
+    <p><a href="./demo.html">交互 Demo</a> · <a href="./index.html">返回首页 →</a></p>
+  </footer>
+  <script>if (location.protocol === 'file:') { document.getElementById('current-setting-status').textContent = '当前为静态文件预览（未运行 Node 服务）；可点击上方「免配置交互 Demo」直接体验。'; document.querySelector('#settings-form button[type="submit"]').disabled = true; }</script>
 </body>
 </html>

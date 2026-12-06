@@ -37,7 +37,7 @@ async function showCurrentStatus() {
     currentStatus.textContent = response.ok && payload.data?.configured
       ? `当前状态：已配置 · ${mode === 'own' ? `自带 API / ${modelInput.value}` : '邀请码模式'}`
       : '当前状态：需要重新设置';
-  } catch { currentStatus.textContent = '当前状态：暂时无法连接服务'; }
+  } catch { currentStatus.textContent = '当前状态：本地 Node 服务尚未启动（若只需预览效果，可点上方「交互 Demo」免配置试玩）'; }
 }
 showCurrentStatus();
 

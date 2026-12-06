@@ -3,30 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>界面 Demo · gogogo</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #173f35; background: #f7f5ef; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header, main { max-width: 1100px; margin: auto; padding: 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; }
-    a { color: #173f35; }
-    .brand { font: bold 30px Georgia, serif; text-decoration: none; }
-    h1 { font-size: clamp(32px, 5vw, 54px); margin: 36px 0 8px; }
-    p { line-height: 1.7; color: #586a62; }
-    figure { margin: 36px 0 64px; }
-    figure img { width: 100%; height: auto; border: 1px solid #d9ded4; border-radius: 12px; }
-    figcaption { margin: 12px 0; color: #586a62; font-size: 14px; }
-  </style>
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="gogogo 交互式体验舱：切换四城场景，体验方向卡轻决策、随机抽签、负反馈补搜与 Agent 决策透视。">
+  <title>交互 Demo · gogogo 今天出去走走</title>
+  <link rel="stylesheet" href="./styles.css?v=20261129-3">
+  <script defer src="./demo-scenarios.js?v=20261129-2"></script>
+  <script defer src="./demo.js?v=20261129-2"></script>
 </head>
-<body>
-  <header><a class="brand" href="./index.html">gogogo</a><a href="./explore.html">开始探索 ↗</a></header>
-  <main>
-    <h1>界面 Demo</h1>
-    <p>以下图片展示输入、方向卡和细化结果的界面形式。它们是设计示意，不是实时搜索结果，也不会调用小红书或模型 API。</p>
-    <figure><img src="./mock-flow-final.png" alt="输入地点和需求后展示三个出游方向的界面示意"><figcaption>01 · 输入地点和想法，查看附有来源入口的方向卡</figcaption></figure>
-    <figure><img src="./desktop-preview.png" alt="出游方向及轻行程的界面示意"><figcaption>02 · 选中方向后查看轻行程和参考笔记</figcaption></figure>
-    <p>要运行真实流程，请先按仓库 README 配置模型接口和小红书登录，再打开<a href="./explore.html">探索页面</a>。</p>
+<body class="demo-page">
+  <header class="site-header demo-header">
+    <div class="header-brand-group">
+      <a class="brand" href="./index.html">gogogo</a>
+      <span class="demo-mode-pill">免配置体验舱</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="inspector-toggle" id="inspector-toggle" aria-pressed="false">
+        <span class="inspector-dot" aria-hidden="true"></span>
+        <span id="inspector-toggle-text">Agent 决策透视</span>
+      </button>
+      <nav aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./explore.html">实时探索</a>
+        <a href="./settings.html">API 设置</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap demo-top-stage">
+      <div class="demo-stage-header">
+        <div>
+          <p class="step-label">01 / 选择一个出门念头</p>
+          <h1>先看三张卡，再决定去哪儿。</h1>
+        </div>
+        <div class="scenario-pills" role="tablist" aria-label="四城场景切换" id="scenario-tabs"></div>
+      </div>
+
+      <div class="scenario-prompt-strip" aria-label="当前出游需求">
+        <div class="prompt-strip-main">
+          <span class="prompt-city-badge" id="demo-location">上海 · 静安</span>
+          <p class="prompt-quote-text" id="demo-request"></p>
+          <span class="prompt-state-tag" id="demo-request-badge" hidden>已微调</span>
+        </div>
+        <button type="button" class="prompt-replay-btn" id="replay-stream-btn" title="回放检索与筛卡动画">↻ 演示检索流</button>
+      </div>
+
+      <div class="compact-trace-bar" id="demo-trace-bar" aria-live="polite">
+        <div class="trace-bar-left">
+          <span class="trace-status-dot" id="demo-trace-dot"></span>
+          <strong id="demo-trace-headline">已从 38 篇笔记筛出 3 张出行卡</strong>
+          <div class="trace-mini-keywords" id="demo-keywords"></div>
+        </div>
+        <button type="button" class="trace-drawer-trigger" id="trace-drawer-btn" aria-expanded="false">
+          <span id="trace-drawer-label">🔍 为什么选这几张？（已拦截 3 条噪声）</span>
+        </button>
+      </div>
+
+      <aside class="inspector-panel" id="inspector-panel" hidden aria-label="Agent 决策透视面板">
+        <div class="inspector-header">
+          <div>
+            <span class="inspector-eyebrow">AGENT TRACE INSPECTOR · 产品与评测视角</span>
+            <h3>检索分化、正文采纳与噪声拦截轨迹</h3>
+          </div>
+          <button type="button" class="inspector-collapse-btn" id="inspector-hide-btn">收起 ✕</button>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="inspector-box">
+            <span class="inspector-step">01 · KEYWORD PLANNER</span>
+            <p id="inspector-planner-reason"></p>
+            <div class="inspector-chips" id="inspector-angles"></div>
+          </div>
+          <div class="inspector-box">
+            <span class="inspector-step">02 · GROUNDING BOUNDARY</span>
+            <p id="inspector-grounding-summary"></p>
+          </div>
+        </div>
+
+        <div class="inspector-funnel">
+          <div class="funnel-col funnel-accepted">
+            <h4>✅ 采纳正文（<span id="accepted-count">0</span> 篇）</h4>
+            <ul class="funnel-list" id="inspector-accepted-list"></ul>
+          </div>
+          <div class="funnel-col funnel-rejected">
+            <h4>⛔ 拦截淘汰噪声（<span id="rejected-count">0</span> 篇）</h4>
+            <ul class="funnel-list" id="inspector-rejected-list"></ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="ideas wrap demo-cards-section" id="demo-ideas">
+      <div class="demo-revision-banner" id="demo-revision-banner" hidden role="status">
+        <div class="demo-revision-banner-main">
+          <strong id="demo-revision-title"></strong>
+          <p id="demo-revision-message"></p>
+          <div class="supplemental-action-row" id="demo-supplemental-wrap" hidden>
+            <span>规划补证词：<code id="demo-supplemental-keyword"></code></span>
+            <button type="button" class="supplemental-run-btn" id="demo-supplemental-btn">🔍 用该词执行补搜</button>
+          </div>
+        </div>
+        <button type="button" class="quiet demo-reset-btn" id="demo-reset-revision">↺ 恢复初始卡片</button>
+      </div>
+
+      <div class="card-deck" id="demo-ideas-grid" aria-live="polite"></div>
+
+      <div class="decision-toolbar" aria-label="轻决策与微调栏">
+        <div class="decision-primary-group">
+          <button type="button" class="secondary random-pick-btn" id="demo-random-btn">🎲 帮我抽一张</button>
+          <span class="random-pick-status" id="demo-random-status" aria-live="polite"></span>
+        </div>
+        <div class="decision-feedback-group">
+          <span class="feedback-label">差点意思？点一下微调：</span>
+          <div class="feedback-pills" id="demo-revision-pills"></div>
+        </div>
+      </div>
+
+      <p class="progressive-hint" id="demo-unselected-hint">👆 点选上方任一张<strong>出行卡</strong>（或点「帮我抽一张」），展开基于笔记正文的轻行程。</p>
+    </section>
+
+    <section class="itinerary wrap demo-itinerary-section" id="demo-itinerary" hidden>
+      <div class="selected-detail-card demo-detail-card">
+        <div class="detail-card-top">
+          <div>
+            <p class="step-label">已选出行卡 · 轻行程细化</p>
+            <h2 id="demo-selected-title"></h2>
+            <p class="detail-overview-copy" id="demo-selected-overview"></p>
+          </div>
+          <div class="demo-detail-meta" id="demo-selected-meta"></div>
+        </div>
+
+        <div class="detail-Highlight-strip" id="demo-places-strip">
+          <strong>笔记提到的具体落点：</strong>
+          <span id="demo-selected-places"></span>
+        </div>
+
+        <ol class="demo-step-timeline" id="demo-selected-steps"></ol>
+
+        <div class="detail-bottom-grid">
+          <div class="demo-checklist-box" id="demo-checklist-wrap">
+            <h3>出发前 10 秒核对</h3>
+            <p class="detail-caveat-line" id="demo-selected-caveat"></p>
+            <ul id="demo-selected-checklist"></ul>
+          </div>
+
+          <div class="demo-sources-box">
+            <h3>正文依据来源</h3>
+            <div class="demo-source-cards" id="demo-selected-sources"></div>
+          </div>
+        </div>
+
+        <div class="last-mile-bar" aria-label="出发与分享操作">
+          <div class="last-mile-copy">
+            <strong>就去这个方向？</strong>
+            <span>一键查看真实地图定位，或复制精简提案发微信问朋友。</span>
+          </div>
+          <div class="last-mile-actions">
+            <a class="quiet last-mile-btn" id="demo-map-link" href="https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7" target="_blank" rel="noopener noreferrer">🗺️ 地图定位 ↗</a>
+            <button type="button" class="primary last-mile-btn" id="demo-share-btn">📋 复制出门提案</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <a class="brand" href="./index.html">gogogo</a>
+    <p>给临时想出门的你 · 先选一张卡，出门就容易多了。</p>
+    <p><a href="./index.html">返回首页</a> · <a href="./explore.html">连接实时探索 →</a></p>
+  </footer>
 </body>
 </html>

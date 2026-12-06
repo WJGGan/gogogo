@@ -4,21 +4,558 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="输入地点和想法，从有来源的小红书笔记中找出游方向。">
+  <meta name="description" content="想出门却还没想好去哪儿？从一个地点和一点想法开始。">
   <title>gogogo · 今天出去走走</title>
-  <link rel="stylesheet" href="./styles.css?v=20261111-1">
+  <link rel="stylesheet" href="./styles.css?v=20261130-1">
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="./index.html">gogogo</a><nav aria-label="主导航"><a href="./demo.html">界面 Demo</a><a href="./explore.html">开始探索</a><a href="./settings.html">API 设置</a></nav></header>
+  <header class="site-header">
+    <a class="brand" href="./index.html">gogogo</a>
+    <nav aria-label="主导航">
+      <a href="./demo.html">交互 Demo</a>
+      <a href="./explore.html">开始探索</a>
+      <a href="./settings.html">API 设置</a>
+    </nav>
+  </header>
+
   <main>
-    <section class="about-hero wrap">
-      <div class="about-hero-copy"><p class="about-eyebrow">GOGOGO</p><h1>想出去走走，<br>先找个方向。</h1><p class="about-lead">填一个地点，说说今天想做什么。我们从小红书笔记里整理几个有出处的出游方向，你可以选一个继续细化。</p><a class="about-cta" href="./explore.html">开始探索 <span aria-hidden="true">↗</span></a></div>
-      <div class="about-hero-art" aria-hidden="true"><div class="about-sun"></div><div class="about-orbit orbit-one"></div><div class="about-orbit orbit-two"></div><span class="art-label art-label-one">地点</span><span class="art-label art-label-two">想法</span><div class="art-center">go<br>go<br>go<span>↗</span></div><span class="art-caption">从地点和想法开始。</span></div>
+    <section class="about-hero wrap home-hero">
+      <div class="about-hero-copy">
+        <p class="about-eyebrow">GOGOGO</p>
+        <h1>让临时起意，<br>有个去处。</h1>
+        <p class="about-lead">想出门，又不想花太久查攻略。告诉我们你从哪里出发、今天想做什么，先看看几个有笔记可查的方向。</p>
+        <div class="about-cta-row">
+          <a class="about-cta" href="./explore.html">GO！ <span aria-hidden="true">↗</span></a>
+          <a class="about-cta-secondary" href="./demo.html">交互 Demo</a>
+        </div>
+      </div>
+
+      <div class="hero-fan-stage" aria-label="三张出游灵感概念卡">
+        <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+        <div class="fan-deck" id="hero-fan-deck">
+          <!-- Card 01: 街巷漫步 -->
+          <div class="fan-slot fan-slot-1">
+            <article class="abstract-card theme-paper" data-hint="01 / 街巷漫步 · 树影、老街与顺路遇见的小店">
+              <div class="abs-card-top">
+                <span class="abs-num">01</span>
+                <span class="abs-en">STROLL</span>
+              </div>
+              <div class="abs-art" aria-hidden="true">
+                <svg viewBox="0 0 140 140" fill="none">
+                  <circle class="stroll-halo" cx="88" cy="48" r="30" fill="#e6ece2" />
+                  <circle class="stroll-leaf-2" cx="46" cy="86" r="20" stroke="#173d32" stroke-opacity=".22" stroke-width="1.2" />
+                  <path class="stroll-path" d="M28 112 C 42 78, 96 92, 74 56 C 62 36, 92 26, 108 32" stroke="#173d32" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 6" />
+                  <circle class="stroll-origin" cx="28" cy="112" r="4" fill="#173d32" />
+                  <circle class="stroll-pin-ring" cx="108" cy="32" r="9" stroke="#d85b39" stroke-width="1.4" opacity=".55" />
+                  <circle class="stroll-pin" cx="108" cy="32" r="4.5" fill="#d85b39" />
+                </svg>
+              </div>
+              <div class="abs-card-bottom">
+                <h3>街巷漫步</h3>
+                <p>树影 · 老街 · 顺路小店</p>
+                <div class="abs-foot">
+                  <span>路线 · 2.5h</span>
+                  <i aria-hidden="true">✦</i>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 02: 室内静待 -->
+          <div class="fan-slot fan-slot-2">
+            <article class="abstract-card theme-forest" data-hint="02 / 室内静待 · 书页、展厅与听雨久坐的下午">
+              <div class="abs-card-top">
+                <span class="abs-num">02</span>
+                <span class="abs-en">STILLNESS</span>
+              </div>
+              <div class="abs-art" aria-hidden="true">
+                <svg viewBox="0 0 140 140" fill="none">
+                  <path class="still-beam" d="M52 34 L88 34 L112 108 L36 108 Z" fill="url(#beamGrad)" />
+                  <path class="still-arch" d="M44 106 V58 C44 40, 96 40, 96 58 V106" stroke="#e9dfd0" stroke-opacity=".72" stroke-width="1.5" />
+                  <line x1="70" y1="44" x2="70" y2="90" stroke="#e9dfd0" stroke-opacity=".28" stroke-width="1" />
+                  <path class="still-book-l" d="M46 98 Q58 92 70 99 V110 Q58 103 46 109 Z" fill="#f6efe4" />
+                  <path class="still-book-r" d="M94 98 Q82 92 70 99 V110 Q82 103 94 109 Z" fill="#e9a780" />
+                  <defs>
+                    <linearGradient id="beamGrad" x1="70" y1="30" x2="74" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#e9a780" stop-opacity=".34" />
+                      <stop offset="100%" stop-color="#e9a780" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="abs-card-bottom">
+                <h3>室内静待</h3>
+                <p>书页 · 展厅 · 听雨久坐</p>
+                <div class="abs-foot">
+                  <span>单点 · 2–3h</span>
+                  <i aria-hidden="true">◉</i>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 03: 水岸吹风 -->
+          <div class="fan-slot fan-slot-3">
+            <article class="abstract-card theme-sand" data-hint="03 / 水岸吹风 · 河风、落日与并排闲聊的黄昏">
+              <div class="abs-card-top">
+                <span class="abs-num">03</span>
+                <span class="abs-en">BREEZE</span>
+              </div>
+              <div class="abs-art" aria-hidden="true">
+                <svg viewBox="0 0 140 140" fill="none">
+                  <circle class="breeze-sun-halo" cx="70" cy="60" r="31" stroke="#d85b39" stroke-opacity=".22" stroke-width="1.2" />
+                  <circle class="breeze-sun" cx="70" cy="60" r="19" fill="#d85b39" fill-opacity=".86" />
+                  <line x1="24" y1="80" x2="116" y2="80" stroke="#173d32" stroke-opacity=".45" stroke-width="1.3" />
+                  <path class="breeze-wave-1" d="M36 91 Q53 87 70 91 T104 91" stroke="#173d32" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round" />
+                  <path class="breeze-wave-2" d="M44 101 Q62 105 78 101 T98 101" stroke="#d85b39" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round" />
+                  <path class="breeze-wave-3" d="M54 111 Q70 108 86 111" stroke="#173d32" stroke-opacity=".35" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="abs-card-bottom">
+                <h3>水岸吹风</h3>
+                <p>河风 · 落日 · 并排闲聊</p>
+                <div class="abs-foot">
+                  <span>漫游 · 2h</span>
+                  <i aria-hidden="true">〰</i>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="hero-fan-caption" id="hero-fan-caption">从一个念头，到一种可能。</p>
+      </div>
     </section>
-    <section class="about-section wrap"><div class="about-heading"><p class="about-eyebrow">界面预览</p><h2>看看结果是什么样</h2><p>以下是设计示意，展示输入、方向卡和细化结果；不是实时小红书数据。</p></div><a class="about-preview-link" href="./demo.html"><img src="./mock-flow-final.png" alt="出游方向卡界面示意" loading="lazy"><span>查看完整界面 Demo ↗</span></a></section>
-    <section class="about-section about-intent"><div class="wrap"><div class="about-heading"><p class="about-eyebrow">使用流程</p><h2>从笔记到出游方向</h2></div><div class="about-flow"><article><span>01</span><h3>输入地点</h3><p>写下出发地，以及时间、同行人或偏好。</p></article><article><span>02</span><h3>检索笔记</h3><p>生成两个搜索词，读取结果并去重。</p></article><article><span>03</span><h3>查看方向</h3><p>基于笔记正文整理最多三个方向，保留来源链接。</p></article><article><span>04</span><h3>继续调整</h3><p>选一个方向细化，或修改要求重新整理。</p></article></div></div></section>
-    <section class="about-section wrap"><div class="about-section-grid"><div><p class="about-eyebrow">技术实现</p><h2>搜索、生成和来源核验</h2></div><div class="about-copy"><p>页面由 Node.js 提供。Python 与 Playwright 在部署机器上读取小红书搜索页和笔记正文；模型通过兼容 Chat Completions 的接口生成方向卡和细化步骤。</p><p>运行记录保存在本地 SQLite。细化时只使用本次已保存的笔记，证据不足就说明缺口。部署者需自行配置模型 API 和小红书登录会话。</p><p><a href="https://github.com/WJGGan/gogogo">查看源码与部署说明 ↗</a></p></div></div></section>
+
+    <!-- Integrated Section 2 + 3: Toss a Thought -> Multi-Role Agent Workflow -> Pick a Card -->
+    <section class="integrated-workflow-chapter" id="workflow-chapter">
+      <!-- Upper Sage Zone: Toss an abstract thought into the pipeline -->
+      <div class="about-intent toss-intro-band" id="why-how-section">
+        <svg class="why-watermark-leaf" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+          <path d="M-12 152 C 36 118, 92 74, 158 18" stroke="#5b6f62" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M36 116 C 24 88, 34 62, 58 54 C 66 80, 56 104, 36 116 Z" stroke="#5b6f62" stroke-width="1.15" />
+          <path d="M58 98 C 86 94, 108 106, 114 128 C 88 130, 68 118, 58 98 Z" stroke="#5b6f62" stroke-width="1.15" />
+          <path d="M88 74 C 76 48, 86 24, 108 18 C 116 42, 106 64, 88 74 Z" stroke="#5b6f62" stroke-width="1.15" />
+          <path d="M112 56 C 138 52, 158 64, 164 84 C 140 86, 122 74, 112 56 Z" stroke="#5b6f62" stroke-width="1.15" />
+        </svg>
+
+        <div class="wrap why-how-wrap">
+          <div class="why-how-header">
+            <div class="why-how-title">
+              <p class="about-eyebrow">WHY &amp; HOW · 为什么做这个</p>
+              <h2>想出门的时候，<br>不必先做完攻略。</h2>
+            </div>
+
+            <svg class="why-skyline-art" viewBox="0 0 360 72" fill="none" aria-hidden="true">
+              <path d="M4 66 H112 V46 H126 V54 H138 V32 H154 V66 H168 V24 L175 12 L182 24 V66 H196 V38 H216 V66 H228 V28 H248 V50 H260 V20 H276 V66 H290 V42 H312 V54 H324 V36 H340 V66 H356" stroke="#6f8074" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="304" cy="18" r="6" stroke="#d85b39" stroke-width="1.1" opacity=".65" />
+            </svg>
+          </div>
+
+          <div class="toss-console" id="toss-console" aria-label="将想法投入多角色 Agent 工作流">
+            <div class="toss-ingredients">
+              <span class="toss-chip chip-dest"><i>◦</i> 目的地</span>
+              <span class="toss-plus">+</span>
+              <span class="toss-chip chip-idea"><i>◦</i> 大致想法</span>
+            </div>
+
+            <button type="button" class="toss-launch-btn" id="toss-launch-btn">
+              <span id="toss-launch-label">投入 Agent 工作流</span>
+              <i aria-hidden="true">↓</i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated dropping capsule crossing from sage intro into dark-green Agent stage -->
+        <div class="toss-funnel-bridge" aria-hidden="true">
+          <svg class="toss-bridge-line" viewBox="0 0 120 56" fill="none">
+            <path d="M60 0 V52" stroke="#d85b39" stroke-width="1.6" stroke-dasharray="4 5" />
+            <circle cx="60" cy="50" r="3.5" fill="#d85b39" />
+          </svg>
+          <div class="dropping-thought-pill" id="dropping-thought-pill">✦ 目的地 + 大致想法</div>
+        </div>
+      </div>
+
+      <!-- Lower Deep-Forest Zone: 4 Distinct Role Agents + Interactive Morphing Stage -->
+      <div class="about-agents agent-scroll-track" id="agent-scroll-track">
+        <div class="agent-sticky-frame">
+          <div class="wrap">
+            <div class="about-heading agent-compact-heading">
+              <div>
+                <p class="about-eyebrow">MULTI-ROLE AGENT PIPELINE</p>
+                <h2>一次发现，四个不同角色的 Agent 接力。</h2>
+                <p>检索规划、证据研究、结果编辑与方案细化由四个独立角色的 Agent 分别承担，把模糊想法变成可选择的方向卡。</p>
+              </div>
+              <span class="agent-scroll-hint" id="agent-stage-caption">01 / 检索规划 Agent：拆解双视角检索词，召回候选笔记</span>
+            </div>
+
+            <!-- 4-Act Morphing Evidence Stage -->
+            <div class="morph-stage-box" id="agent-morph-stage" data-act="0" data-picked="1">
+              <div class="morph-progress-rail">
+                <span class="morph-progress-fill" id="morph-progress-fill"></span>
+                <div class="morph-rail-stops">
+                  <b data-stop="0" class="is-active">01 投入念头 · 搜索</b>
+                  <b data-stop="1">02 阅读正文 · 筛噪</b>
+                  <b data-stop="2">03 整理成卡 · 待选</b>
+                  <b data-stop="3">04 选定卡片 · 细化</b>
+                </div>
+              </div>
+
+              <div class="morph-canvas">
+                <!-- Act 0: Abstract Thought Seed + Fork + 2 Search Angles -->
+                <div class="m-actor m-seed" id="morph-seed-pill">
+                  <small>投入的输入</small>
+                  <strong id="morph-seed-label">目的地 + 大致想法</strong>
+                </div>
+                <svg class="m-actor m-fork-svg" viewBox="0 0 90 100" fill="none" aria-hidden="true">
+                  <path d="M2 50 C 38 50, 42 16, 86 16" stroke="#e9a780" stroke-width="1.5" stroke-dasharray="3 4" />
+                  <path d="M2 50 C 38 50, 42 84, 86 84" stroke="#e9a780" stroke-width="1.5" stroke-dasharray="3 4" />
+                </svg>
+                <div class="m-actor m-query m-query-a"><span>检索视角 A</span><strong>空间与氛围维度</strong></div>
+                <div class="m-actor m-query m-query-b"><span>检索视角 B</span><strong>行动与体验维度</strong></div>
+
+                <!-- Act 0 -> Act 1 -> Act 2: 5 Valid Body-Text Notes & 3 Noise Notes -->
+                <div class="m-actor m-note is-valid n-ok-1"><i></i><i></i><i></i><small>正文</small></div>
+                <div class="m-actor m-note is-valid n-ok-2"><i></i><i></i><i></i><small>正文</small></div>
+                <div class="m-actor m-note is-valid n-ok-3"><i></i><i></i><i></i><small>正文</small></div>
+                <div class="m-actor m-note is-valid n-ok-4"><i></i><i></i><i></i><small>正文</small></div>
+                <div class="m-actor m-note is-valid n-ok-5"><i></i><i></i><i></i><small>正文</small></div>
+
+                <div class="m-actor m-note is-noise n-bad-1"><span>跨区噪声</span><b>✕</b></div>
+                <div class="m-actor m-note is-noise n-bad-2"><span>过期信息</span><b>✕</b></div>
+                <div class="m-actor m-note is-noise n-bad-3"><span>无正文</span><b>✕</b></div>
+
+                <!-- Act 1 Cluster Labels -->
+                <span class="m-actor m-cluster-tag cl-1">有效证据组 01</span>
+                <span class="m-actor m-cluster-tag cl-2">有效证据组 02</span>
+                <span class="m-actor m-cluster-tag cl-3">有效证据组 03</span>
+
+                <!-- Act 2 -> Act 3: 3 Clickable Abstract Direction Cards -->
+                <button type="button" class="m-actor m-dir-card c-dir-0" data-dir-card="0" title="点击选择方向 01">
+                  <div class="m-dir-top">
+                    <span class="m-dir-num">方向 01</span>
+                    <em class="m-picked-badge">✓ 已选</em>
+                  </div>
+                  <strong>街巷漫步</strong>
+                  <small>路线 · 附参考笔记</small>
+                </button>
+
+                <button type="button" class="m-actor m-dir-card c-dir-1" data-dir-card="1" title="点击选择方向 02">
+                  <div class="m-dir-top">
+                    <span class="m-dir-num">方向 02</span>
+                    <em class="m-picked-badge">✓ 已选</em>
+                  </div>
+                  <strong>室内静待</strong>
+                  <small>单点 · 附参考笔记</small>
+                </button>
+
+                <button type="button" class="m-actor m-dir-card c-dir-2" data-dir-card="2" title="点击选择方向 03">
+                  <div class="m-dir-top">
+                    <span class="m-dir-num">方向 03</span>
+                    <em class="m-picked-badge">✓ 已选</em>
+                  </div>
+                  <strong>水岸吹风</strong>
+                  <small>漫游 · 附参考笔记</small>
+                </button>
+
+                <!-- Mini Random Draw / Pick Prompt in Act 2 & Act 3 -->
+                <button type="button" class="m-actor m-mini-dice" id="morph-mini-dice">🎲 随机选一张卡</button>
+
+                <!-- Act 3: Unfolded 3-Step Grounded Itinerary -->
+                <div class="m-actor m-itinerary">
+                  <div class="m-itin-line"></div>
+                  <div class="m-itin-steps" id="morph-itin-steps">
+                    <div class="m-itin-step">
+                      <span class="m-step-dot">01</span>
+                      <strong data-step-title="0">核心空间停留</strong>
+                      <em>✓ 核对笔记原句</em>
+                    </div>
+                    <div class="m-itin-step">
+                      <span class="m-step-dot">02</span>
+                      <strong data-step-title="1">顺路慢逛衔接</strong>
+                      <em>✓ 核对笔记原句</em>
+                    </div>
+                    <div class="m-itin-step">
+                      <span class="m-step-dot">03</span>
+                      <strong data-step-title="2">出发前注意事项</strong>
+                      <em>✓ 标注未核实边界</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="agent-grid" id="agent-cards-grid">
+              <article class="agent-card is-active" data-agent-idx="0">
+                <span class="agent-symbol">↗</span>
+                <span class="agent-index">01 / 检索规划 AGENT</span>
+                <h3>Planner</h3>
+                <span class="agent-role">角色：生成查询计划</span>
+                <p>根据地点和需求生成两个不同角度的搜索词，并校验去重与约束条件。</p>
+              </article>
+              <article class="agent-card" data-agent-idx="1">
+                <span class="agent-symbol">◉</span>
+                <span class="agent-index">02 / 证据研究 AGENT</span>
+                <h3>Researcher</h3>
+                <span class="agent-role">角色：筛选有效证据</span>
+                <p>基于笔记正文识别相关方向；证据不足时保留缺口，不强行补满结果。</p>
+              </article>
+              <article class="agent-card" data-agent-idx="2">
+                <span class="agent-symbol">✳</span>
+                <span class="agent-index">03 / 结果编辑 AGENT</span>
+                <h3>Curator</h3>
+                <span class="agent-role">角色：生成来源卡片</span>
+                <p>把研究结果整理成至多三张方向卡，每张卡关联可打开的来源笔记。</p>
+              </article>
+              <article class="agent-card" data-agent-idx="3">
+                <span class="agent-symbol">→</span>
+                <span class="agent-index">04 / 方案细化 AGENT</span>
+                <h3>Direction Planner</h3>
+                <span class="agent-role">角色：校验轻行程步骤</span>
+                <p>只使用本次已保存的笔记，核对步骤与原文依据后再呈现。</p>
+              </article>
+            </div>
+            <p class="agent-foot-note">每个方向均附可查来源笔记 · 修改要求时优先复用本轮证据重排</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap home-closing-strip" aria-label="开始体验">
+      <p>从一个地点和一点想法开始。</p>
+      <div class="about-cta-row">
+        <a class="about-cta" href="./explore.html">GO！ <span aria-hidden="true">↗</span></a>
+        <a class="about-cta-secondary" href="./demo.html">交互 Demo</a>
+      </div>
+    </section>
   </main>
-  <footer><a class="brand" href="./index.html">gogogo</a><p>从一个地点和一点想法开始。</p><a href="./explore.html">开始探索</a></footer>
+
+  <footer>
+    <a class="brand" href="./index.html">gogogo</a>
+    <p>给临时想出门的你。</p>
+    <p><a href="./demo.html">交互 Demo</a> · <a href="./explore.html">开始探索</a> · <a href="https://github.com/WJGGan/gogogo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var deck = document.getElementById('hero-fan-deck');
+      var caption = document.getElementById('hero-fan-caption');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (deck && caption) {
+        var defaultText = caption.textContent;
+        deck.querySelectorAll('.abstract-card').forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            if (card.dataset.hint) caption.textContent = card.dataset.hint;
+            caption.classList.add('is-highlighted');
+          });
+          card.addEventListener('mouseleave', function () {
+            caption.textContent = defaultText;
+            caption.classList.remove('is-highlighted');
+            card.style.removeProperty('--tilt-x');
+            card.style.removeProperty('--tilt-y');
+            card.style.removeProperty('--glow-x');
+            card.style.removeProperty('--glow-y');
+          });
+          if (!reduceMotion) {
+            card.addEventListener('mousemove', function (e) {
+              var rect = card.getBoundingClientRect();
+              var px = (e.clientX - rect.left) / rect.width;
+              var py = (e.clientY - rect.top) / rect.height;
+              card.style.setProperty('--tilt-x', ((0.5 - py) * 9).toFixed(2) + 'deg');
+              card.style.setProperty('--tilt-y', ((px - 0.5) * 9).toFixed(2) + 'deg');
+              card.style.setProperty('--glow-x', (px * 100).toFixed(1) + '%');
+              card.style.setProperty('--glow-y', (py * 100).toFixed(1) + '%');
+            });
+          }
+        });
+      }
+
+      // Scroll reveal for the upper intro band
+      var whySection = document.getElementById('why-how-section');
+      if (whySection) {
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          whySection.classList.add('is-inview');
+        } else {
+          whySection.classList.add('will-animate');
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                whySection.classList.add('is-inview');
+                observer.disconnect();
+              }
+            });
+          }, { threshold: 0.18 });
+          observer.observe(whySection);
+        }
+      }
+
+      // Integrated Thought-Toss + 4-Role Agent Morphing Stage
+      var agentTrack = document.getElementById('agent-scroll-track');
+      var morphStage = document.getElementById('agent-morph-stage');
+      var morphFill = document.getElementById('morph-progress-fill');
+      var stageCaption = document.getElementById('agent-stage-caption');
+      var seedPill = document.getElementById('morph-seed-pill');
+      var tossConsole = document.getElementById('toss-console');
+      var droppingPill = document.getElementById('dropping-thought-pill');
+      var tossBtn = document.getElementById('toss-launch-btn');
+      var tossLabel = document.getElementById('toss-launch-label');
+      var dirCards = morphStage ? Array.prototype.slice.call(morphStage.querySelectorAll('[data-dir-card]')) : [];
+      var miniDice = document.getElementById('morph-mini-dice');
+      var stepTitles = morphStage ? Array.prototype.slice.call(morphStage.querySelectorAll('[data-step-title]')) : [];
+      var agentCards = agentTrack ? Array.prototype.slice.call(agentTrack.querySelectorAll('.agent-card')) : [];
+      var railStops = morphStage ? Array.prototype.slice.call(morphStage.querySelectorAll('[data-stop]')) : [];
+
+      var actCaptions = [
+        '01 / 检索规划 Agent：接收输入，拆解双视角检索词并召回笔记',
+        '02 / 证据研究 Agent：阅读笔记正文，剔除跨区与过期噪声',
+        '03 / 结果编辑 Agent：整理出至多三张方向卡（可点击卡片选择）',
+        '04 / 方案细化 Agent：围绕所选方向卡，逐条核对原句生成轻行程'
+      ];
+      var cardStepPresets = [
+        ['街巷起点慢走', '顺路小店停留', '出发前营业核对'],
+        ['核心空间静待', '馆内阅读或看展', '预约与时段提示'],
+        ['切入开阔水岸', '沿途长椅吹风', '天气与温差留意']
+      ];
+
+      var currentAct = -1;
+      var tossTimers = [];
+
+      function setPickedCard(cardIdx) {
+        if (!morphStage) return;
+        morphStage.setAttribute('data-picked', String(cardIdx));
+        var steps = cardStepPresets[cardIdx] || cardStepPresets[1];
+        stepTitles.forEach(function (el, i) {
+          if (steps[i]) el.textContent = steps[i];
+        });
+      }
+
+      function setAct(act, progressPct) {
+        if (morphFill && typeof progressPct === 'number') {
+          morphFill.style.width = progressPct.toFixed(1) + '%';
+        }
+        if (act === currentAct) return;
+        currentAct = act;
+        if (morphStage) morphStage.setAttribute('data-act', String(act));
+        if (stageCaption && actCaptions[act]) stageCaption.textContent = actCaptions[act];
+        agentCards.forEach(function (card, idx) {
+          card.classList.toggle('is-active', idx === act);
+          card.classList.toggle('is-passed', idx < act);
+        });
+        railStops.forEach(function (stop, idx) {
+          stop.classList.toggle('is-active', idx === act);
+          stop.classList.toggle('is-done', idx < act);
+        });
+      }
+
+      function launchThoughtIntoWorkflow() {
+        if (!morphStage) return;
+        tossTimers.forEach(function (t) { window.clearTimeout(t); });
+        tossTimers = [];
+
+        if (tossConsole) {
+          tossConsole.classList.remove('is-feeding');
+          void tossConsole.offsetWidth;
+          tossConsole.classList.add('is-feeding');
+        }
+        if (droppingPill) {
+          droppingPill.classList.remove('is-dropping');
+          void droppingPill.offsetWidth;
+          droppingPill.classList.add('is-dropping');
+        }
+        if (seedPill) {
+          seedPill.classList.remove('is-received');
+        }
+
+        setAct(0, 12);
+
+        tossTimers.push(window.setTimeout(function () {
+          if (seedPill) seedPill.classList.add('is-received');
+          if (tossLabel) tossLabel.textContent = '✓ 已投入 · 向下滑动继续';
+        }, 480));
+
+        tossTimers.push(window.setTimeout(function () {
+          if (tossConsole) tossConsole.classList.remove('is-feeding');
+          if (seedPill) seedPill.classList.remove('is-received');
+        }, 1600));
+
+        tossTimers.push(window.setTimeout(function () {
+          if (tossLabel) tossLabel.textContent = '投入 Agent 工作流';
+        }, 2600));
+      }
+
+      if (tossBtn) {
+        tossBtn.addEventListener('click', launchThoughtIntoWorkflow);
+      }
+
+      dirCards.forEach(function (cardBtn) {
+        cardBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var idx = Number(cardBtn.getAttribute('data-dir-card') || 0);
+          setPickedCard(idx);
+          if (currentAct < 3) jumpToAct(3);
+        });
+      });
+
+      if (miniDice) {
+        miniDice.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var currentPicked = Number(morphStage.getAttribute('data-picked') || 1);
+          var nextPicked = (currentPicked + 1 + Math.floor(Math.random() * 2)) % 3;
+          setPickedCard(nextPicked);
+          if (currentAct < 3) jumpToAct(3);
+        });
+      }
+
+      function jumpToAct(idx) {
+        var targetP = [0.08, 0.39, 0.65, 0.92][idx] || 0;
+        if (reduceMotion || window.innerWidth <= 880) {
+          setAct(idx, ((idx + 1) / 4) * 100);
+          return;
+        }
+        var headerOffset = 64;
+        var rect = agentTrack.getBoundingClientRect();
+        var trackTop = window.pageYOffset + rect.top;
+        var travel = Math.max(1, rect.height - (window.innerHeight - headerOffset));
+        window.scrollTo({ top: trackTop - headerOffset + travel * targetP, behavior: 'smooth' });
+      }
+
+      if (agentTrack && morphStage) {
+        var ticking = false;
+        function updateFromScroll() {
+          ticking = false;
+          if (reduceMotion || window.innerWidth <= 880) return;
+          var headerOffset = 64;
+          var rect = agentTrack.getBoundingClientRect();
+          var viewH = window.innerHeight - headerOffset;
+          var travel = Math.max(1, rect.height - viewH);
+          var scrolled = headerOffset - rect.top;
+          var p = Math.max(0, Math.min(1, scrolled / travel));
+          var act = p < 0.26 ? 0 : p < 0.52 ? 1 : p < 0.77 ? 2 : 3;
+          setAct(act, p * 100);
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateFromScroll);
+          }
+        }, { passive: true });
+        window.addEventListener('resize', updateFromScroll);
+
+        agentCards.forEach(function (card, idx) {
+          card.addEventListener('click', function () { jumpToAct(idx); });
+        });
+        railStops.forEach(function (stop, idx) {
+          stop.addEventListener('click', function () { jumpToAct(idx); });
+        });
+
+        setPickedCard(0);
+        setAct(0, 8);
+        updateFromScroll();
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -13,10 +13,16 @@ function validateGroups(raw, notes) {
     if (!noteIds.length || !decisionAnchor || !action || !theme || anchors.has(decisionAnchor) || keys.has(key)) return [];
     anchors.add(decisionAnchor);
     keys.add(key);
+    const notablePlaces = Array.isArray(group.notablePlaces)
+      ? group.notablePlaces
+        .filter((item) => item && typeof item.name === 'string' && item.name.trim())
+        .slice(0, 3)
+        .map((item) => ({ name: item.name.trim().slice(0, 28), excerpt: String(item.excerpt || '').trim().slice(0, 80) }))
+      : [];
     return [{ key, theme, decisionAnchor, action, noteIds,
       decisionType: group.decisionType === 'route' ? 'route' : 'place',
       summary: String(group.summary || ''), reason: String(group.reason || ''),
-      evidenceGap: String(group.evidenceGap || ''), notablePlaces: [], evidenceLevel: 'detail' }];
+      evidenceGap: String(group.evidenceGap || ''), notablePlaces, evidenceLevel: 'detail' }];
   }).slice(0, 3);
 }
 
@@ -48,7 +54,7 @@ export function createResearcherAgent({ model = createJsonModel() } = {}) {
       if (model.configured && detailed.length) {
         try {
           const result = await model.complete(
-            '根据笔记正文，选最多 3 个符合用户地点和明确限制的不同出游方向。地点不符、条件冲突、已过期的活动或证据不够的不要选；不必凑满。地点卡的 decisionAnchor 只写一个地点或街区，不要列多个备选。只引用提供的笔记 ID，不编造事实。返回 JSON：{"groups":[{"key":"...","theme":"...","decisionType":"place|route","decisionAnchor":"地点或路线","action":"活动","summary":"证据摘要","reason":"匹配原因","noteIds":["..."]}],"unmetRequirements":[]}。',
+            '根据笔记正文，选最多 3 个符合用户地点和明确限制的不同出游方向。地点不符、条件冲突、已过期的活动或证据不够的不要选；不必凑满。地点卡的 decisionAnchor 只写一个地点或街区，不要列多个备选。只引用提供的笔记 ID，不编造事实。返回 JSON：{"groups":[{"key":"...","theme":"...","decisionType":"place|route","decisionAnchor":"地点或路线","action":"活动","summary":"证据摘要","reason":"匹配原因","notablePlaces":[{"name":"具体地点","excerpt":"原句依据"}],"noteIds":["..."]}],"unmetRequirements":[]}。',
             { today: new Date().toISOString().slice(0, 10), brief: { location: brief.location, request: brief.request },
               candidates: detailed.map(({ id, title, description, comments }) => ({ id, title, description,
                 comments: (comments || []).slice(0, 4).map((comment) => comment.content) })) },

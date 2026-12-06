@@ -37,6 +37,7 @@ function validateCards(rawCards, groups, notes) {
       id: group.key,
       title,
       angle: removeStoreNames(card.angle || group.theme).slice(0, 16) || group.theme.slice(0, 16),
+      duration: String(card.duration || '').trim().slice(0, 16),
       hook: /或者|或|任选|备选|都可以|也可以/.test(hook) || !hook
         ? action
         : hook.slice(0, 100),
@@ -89,7 +90,7 @@ export function createCuratorAgent({ model = createJsonModel() } = {}) {
       if (model.configured && evidence.length) {
         try {
           const result = await model.complete(
-            '把研究方向写成简短的出游卡片。每张卡只讲一个玩法，符合用户需求，卡片之间有区别；只引用该方向的笔记 ID，不添加无来源的事实。返回 JSON：{"cards":[{"groupKey":"...","decisionAnchor":"...","action":"...","angle":"...","title":"...","hook":"...","whyThis":"...","evidenceSummary":"...","caveat":"...","sourceIds":["..."]}]}。',
+            '把研究方向写成简短的出游卡片。每张卡只讲一个玩法，符合用户需求，卡片之间有区别；只引用该方向的笔记 ID，不添加无来源的事实。返回 JSON：{"cards":[{"groupKey":"...","decisionAnchor":"...","action":"...","angle":"...","duration":"约 2–3h","title":"...","hook":"...","whyThis":"...","evidenceSummary":"...","caveat":"...","sourceIds":["..."]}]}。',
             { brief, evidence },
           );
           cards = validateCards(result.cards, groups, notes);

@@ -115,11 +115,16 @@ const MOCK_NOTES = [
 ];
 
 function mockCards(brief) {
+  const presets = [
+    { decisionType: 'route', duration: '约 2.5h', angle: '树荫老街漫步', title: '街区慢走 · 梧桐树影与咖啡', hook: '沿着安静街巷慢慢走，顺路在街角坐下喝杯热饮。' },
+    { decisionType: 'place', duration: '约 2h', angle: '室内独立书店', title: '书店与展览 · 二楼画册静读', hook: '推门上二楼翻看建筑与摄影读物，避开商场人潮。' },
+    { decisionType: 'route', duration: '约 2h', angle: '水岸黄昏吹风', title: '黄昏河边 · 亲水步道看落日', hook: '沿开阔河岸迎风散步，隔几步就有长椅可以发呆。' },
+  ];
   return MOCK_NOTES.map((note, index) => ({
     id: `mock-card-${index + 1}`,
-    title: ['街区慢走', '书店与展览', '黄昏河边'][index],
-    hook: note.title,
-    whyThis: `演示方向：${brief.request || '在附近走走'}`,
+    ...presets[index],
+    decisionAnchor: `${brief.location || '附近'} ${presets[index].angle}`,
+    whyThis: brief.request ? `贴合「${brief.request.slice(0, 28)}」` : '节奏轻松不赶路，随时可停下休息',
     sources: [{ id: note.id, title: note.title, url: note.url, coverUrl: note.coverUrl }],
   }));
 }
